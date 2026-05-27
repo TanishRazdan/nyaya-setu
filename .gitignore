@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+models/*.gguf
+models/*.bin
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+flask>=3.0.0,<4
+huggingface_hub>=0.20.0
+
+# llama-cpp-python — pinned for CPU compatibility (0.3.x CPU_REPACK fails on some PCs):
+#   pip install llama-cpp-python==0.2.90 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python==0.2.90
+# NVIDIA GPU (requires CUDA runtime on PATH):
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+
+# Model download:
+#   python download_model.py

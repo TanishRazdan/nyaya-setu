@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nyay AI — Personal AI Law Advisor for India" />
+  <title>Nyay AI — Indian Legal Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon" aria-hidden="true">⚖</span>
+          <span class="logo-text">Nyay AI</span>
+        </div>
+        <button type="button" class="btn-icon sidebar-close" id="sidebarClose" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="sidebar-tagline">Your Indian legal assistant</p>
+      <button type="button" class="btn-clear" id="clearChat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        Clear chat
+      </button>
+      <div class="sidebar-hints">
+        <p class="hints-title">Try asking</p>
+        <button type="button" class="hint-chip" data-prompt="What is Article 21 of the Indian Constitution?">Article 21</button>
+        <button type="button" class="hint-chip" data-prompt="Explain IPC Section 302">IPC Section 302</button>
+        <button type="button" class="hint-chip" data-prompt="Summarize Kesavananda Bharati case">Landmark case</button>
+        <button type="button" class="hint-chip" data-prompt="What is the FIR process in India?">FIR process</button>
+      </div>
+      <p class="disclaimer">Not legal advice. Consult a licensed advocate.</p>
+    </aside>
+
+    <main class="main">
+      <header class="chat-header">
+        <button type="button" class="btn-icon menu-toggle" id="menuToggle" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <h1>Nyay AI</h1>
+        <span class="status-dot" id="statusDot" title="Checking connection"></span>
+      </header>
+
+      <section class="chat-container" id="chatContainer" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon" aria-hidden="true">⚖</div>
+          <h2>How can I help with Indian law?</h2>
+          <p>Ask about IPC, the Constitution, FIR, bail, fundamental rights, or landmark case summaries.</p>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="input-area">
+        <form id="chatForm" class="input-form">
+          <div class="input-wrapper">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="Ask a legal question..."
+              autocomplete="off"
+              aria-label="Message"
+            ></textarea>
+            <button type="submit" class="btn-send" id="sendBtn" aria-label="Send message" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="input-note">Nyay AI may make mistakes. Not a substitute for a licensed advocate.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
